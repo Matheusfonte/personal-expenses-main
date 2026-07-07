@@ -2,6 +2,7 @@ const { Category, Expense } = require('../models');
 
 async function getTotalExpenses(req, res, next) {
   try {
+    // Soma apenas as despesas do usuario autenticado.
     const total = await Expense.sum('valor', {
       where: {
         usuarioId: req.usuario.id,
@@ -16,6 +17,7 @@ async function getTotalExpenses(req, res, next) {
 
 async function getExpensesCount(req, res, next) {
   try {
+    // Conta quantas despesas o usuario possui.
     const quantidade = await Expense.count({
       where: { usuarioId: req.usuario.id },
     });
@@ -28,6 +30,7 @@ async function getExpensesCount(req, res, next) {
 
 async function getExpensesByCategory(req, res, next) {
   try {
+    // Agrupa despesas por categoria e soma o valor de cada grupo.
     const resultado = await Expense.findAll({
       attributes: [
         [Expense.sequelize.fn('SUM', Expense.sequelize.col('valor')), 'total'],

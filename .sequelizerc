@@ -1,8 +1,13 @@
 const path = require('path');
 
+// Define onde o sequelize-cli deve buscar configuracoes, models, seeders e migrations.
 module.exports = {
+  // Arquivo de configuracao da conexao com o banco.
   config: path.resolve(__dirname, 'src', 'config', 'database.js'),
+  // Pasta onde ficam os models Sequelize.
   'models-path': path.resolve(__dirname, 'src', 'models'),
+  // Pasta onde ficam os dados iniciais para popular o banco.
   'seeders-path': path.resolve(__dirname, 'src', 'seeders'),
+  // Pasta onde ficam os scripts de criacao/alteracao das tabelas.
   'migrations-path': path.resolve(__dirname, 'src', 'migrations'),
 };

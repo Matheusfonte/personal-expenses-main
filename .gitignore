@@ -1,2 +1,4 @@
+# Ignora dependencias instaladas pelo npm.
 node_modules
+# Ignora variaveis sensiveis de ambiente local.
 .env

@@ -30,6 +30,21 @@ src/
   app.js
 ```
 
+## Como funciona
+
+Fluxo direto da API:
+
+1. `src/app.js` inicia o Express, libera JSON/CORS e registra as rotas.
+2. `POST /users` cadastra usuario, criptografa a senha com bcrypt e devolve um JWT.
+3. `POST /auth/login` valida email/senha e devolve um JWT.
+4. Rotas de categorias, despesas e dashboard exigem `Authorization: Bearer <token>`.
+5. `src/middlewares/auth.js` valida o token e coloca o usuario em `req.usuario`.
+6. Controllers usam `req.usuario.id` para buscar/criar dados do usuario autenticado.
+7. Models Sequelize representam as tabelas `users`, `categories` e `expenses`.
+8. `src/models/index.js` liga os relacionamentos entre usuario, categoria e despesa.
+9. Migrations criam as tabelas e seeders inserem dados iniciais.
+10. Erros passam pelo `errorHandler`, que padroniza as respostas da API.
+
 ## Configuracao
 
 Crie um arquivo `.env` na raiz:

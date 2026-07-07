@@ -13,25 +13,30 @@ const Expense = ExpenseModel(sequelize);
 
 // Define os relacionamentos
 User.hasMany(Expense, {
+  // Um usuario pode ter varias despesas.
   foreignKey: 'usuarioId',
   as: 'expenses',
 });
 
 Expense.belongsTo(User, {
+  // Cada despesa pertence a um usuario.
   foreignKey: 'usuarioId',
   as: 'usuario',
 });
 
 Category.hasMany(Expense, {
+  // Uma categoria pode aparecer em varias despesas.
   foreignKey: 'categoriaId',
   as: 'expenses',
 });
 
 Expense.belongsTo(Category, {
+  // Cada despesa pertence a uma categoria.
   foreignKey: 'categoriaId',
   as: 'categoria',
 });
 
+// Exporta a conexao e os models ja relacionados.
 module.exports = {
   sequelize,
   User,

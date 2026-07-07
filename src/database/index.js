@@ -4,6 +4,7 @@ const config = require('../config/database');
 const env = process.env.NODE_ENV || 'development';
 const dbConfig = config[env];
 
+// Cria a conexao Sequelize usando a configuracao do ambiente atual.
 const sequelize = new Sequelize(
   dbConfig.database,
   dbConfig.username,

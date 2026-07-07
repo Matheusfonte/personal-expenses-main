@@ -2,6 +2,7 @@ const { Category } = require('../models');
 
 async function listCategories(req, res, next) {
   try {
+    // Categorias sao compartilhadas e retornadas em ordem alfabetica.
     const categorias = await Category.findAll({
       order: [['nome', 'ASC']],
     });
@@ -20,6 +21,7 @@ async function getCategoryById(req, res, next) {
   try {
     const { id } = req.params;
 
+    // Busca direta pela chave primaria recebida na URL.
     const categoria = await Category.findByPk(id);
     if (!categoria) {
       return res.status(404).json({
@@ -40,12 +42,14 @@ async function createCategory(req, res, next) {
   try {
     const { nome, descricao } = req.body;
 
+    // Nome e o campo minimo para cadastrar uma categoria.
     if (!nome) {
       return res.status(400).json({
         mensagem: 'Nome e obrigatorio',
       });
     }
 
+    // Nao permite duas categorias com o mesmo nome.
     const categoriaExistente = await Category.findOne({ where: { nome } });
     if (categoriaExistente) {
       return res.status(400).json({
@@ -72,6 +76,7 @@ async function updateCategory(req, res, next) {
     const { id } = req.params;
     const { nome, descricao } = req.body;
 
+    // Primeiro confirma se a categoria existe.
     const categoria = await Category.findByPk(id);
     if (!categoria) {
       return res.status(404).json({
@@ -80,6 +85,7 @@ async function updateCategory(req, res, next) {
     }
 
     if (nome && nome !== categoria.nome) {
+      // Se o nome mudou, valida se ele ainda nao esta sendo usado.
       const nomeExistente = await Category.findOne({ where: { nome } });
       if (nomeExistente) {
         return res.status(400).json({
@@ -88,6 +94,7 @@ async function updateCategory(req, res, next) {
       }
     }
 
+    // descricao pode ser limpa; por isso testa undefined em vez de usar apenas ||.
     await categoria.update({
       nome: nome || categoria.nome,
       descricao: descricao !== undefined ? descricao : categoria.descricao,
@@ -106,6 +113,7 @@ async function deleteCategory(req, res, next) {
   try {
     const { id } = req.params;
 
+    // So remove quando a categoria existe.
     const categoria = await Category.findByPk(id);
     if (!categoria) {
       return res.status(404).json({

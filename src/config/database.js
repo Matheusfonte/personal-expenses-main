@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+// Configuracoes usadas pelo Sequelize CLI e pela conexao da aplicacao.
 module.exports = {
   development: {
     username: process.env.DB_USER,

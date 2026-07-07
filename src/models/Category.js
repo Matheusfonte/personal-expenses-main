@@ -1,6 +1,7 @@
 const { DataTypes } = require('sequelize');
 
 module.exports = (sequelize) => {
+  // Model de categorias usadas para classificar as despesas.
   const Category = sequelize.define('Category', {
     id: {
       type: DataTypes.INTEGER,
@@ -8,6 +9,7 @@ module.exports = (sequelize) => {
       autoIncrement: true,
     },
     nome: {
+      // Nome unico evita categorias duplicadas na listagem.
       type: DataTypes.STRING(100),
       allowNull: false,
       unique: true,
